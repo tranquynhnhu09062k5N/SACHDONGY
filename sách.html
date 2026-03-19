@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>250 Bài Thuốc Đông Y Cổ Truyền - Chọn Lọc</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-cream: #FFF8DC;
+            --light-blue: #e3ebec;
+            --brick-red: #A33327;
+            --text-dark: #2c3e50;
+            --text-light: #5a6c7d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--brick-red);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--bg-cream) 0%, var(--light-blue) 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image:hover {
+            transform: perspective(1000px) rotateY(0deg) translateY(-10px);
+        }
+
+        .hero-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            color: var(--brick-red);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .price-tag {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--brick-red);
+            margin: 20px 0;
+            display: inline-block;
+            background: #fff;
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(163, 51, 39, 0.2);
+        }
+
+        .author {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .intro-text {
+            font-size: 18px;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-left: 4px solid var(--brick-red);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--brick-red);
+            color: #fff;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(163, 51, 39, 0.3);
+        }
+
+        .cta-button:hover {
+            background-color: #8a2a20;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(163, 51, 39, 0.4);
+        }
+
+        /* Book Details Section */
+        .book-details {
+            margin: -40px auto 40px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 10;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .detail-icon {
+            font-size: 24px;
+            color: var(--brick-red);
+            background: var(--light-blue);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .detail-content span {
+            display: block;
+            font-size: 13px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-content strong {
+            display: block;
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-top: 2px;
+        }
+
+        /* Chapters Section */
+        .chapters {
+            padding: 80px 0;
+            background-color: transparent;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--brick-red);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--brick-red);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .chapter-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--light-blue);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            border-color: var(--brick-red);
+        }
+
+        .chapter-num {
+            background: var(--light-blue);
+            color: var(--brick-red);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Order Section */
+        .order-section {
+            padding: 80px 0;
+            background: transparent;
+        }
+
+        .order-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brick-red);
+        }
+
+        textarea.form-control {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* Rating Section */
+        .rating-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-blue);
+        }
+
+        .stars {
+            font-size: 40px;
+            color: #ddd;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .star {
+            transition: color 0.2s;
+            margin: 0 5px;
+        }
+
+        .star.active,
+        .star.hovered {
+            color: #FFD700;
+        }
+
+        .rating-text {
+            margin-top: 10px;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: #fff;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--light-blue);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-col p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ccc;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--brick-red);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .intro-text {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                Văn Kỳ Trà
+            </a>
+            <a href="#order" class="cta-button" style="padding: 10px 25px; font-size: 16px;">Đặt mua ngay</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-image">
+                <img src="bia-sach.jpg" alt="Sách 250 Bài Thuốc Đông Y Cổ Truyền"
+                    style="object-fit: contain; height: 500px; width: 100%; background-color: #fff; padding: 20px;">
+            </div>
+            <div class="hero-content">
+                <h1>Sách 250 Bài Thuốc Đông Y Cổ Truyền Chọn Lọc</h1>
+                <div class="author">
+                    <i class="fa-solid fa-user-md"></i> GS.BS. Trần Văn Kỳ
+                </div>
+                <div class="intro-text">
+                    Sách cung cấp những hiểu biết cơ bản về thuốc Đông y, đồng thời đưa tới 250 bài thuốc Đông y Cổ
+                    Truyền chọn lọc được đúc kết với kinh nghiệm dày dặn của GS.BS. Trần Văn Kỳ.
+                </div>
+                <div class="price-tag">50.000 VNĐ</div>
+                <br>
+                <a href="#order" class="cta-button">
+                    <i class="fa-solid fa-cart-shopping"></i> Đặt Sách Ngay
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="book-details container">
+        <div class="details-grid">
+            <div class="detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-user-pen"></i></div>
+                <div class="detail-content">
+                    <span>Tác giả</span>
+                    <strong>GS.BS.Trần Văn Kỳ</strong>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                <div class="detail-content">
+                    <span>Ngày xuất bản</span>
+                    <strong>04-2016</strong>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-ruler-combined"></i></div>
+                <div class="detail-content">
+                    <span>Kích thước</span>
+                    <strong>13 x 19 cm</strong>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-building"></i></div>
+                <div class="detail-content">
+                    <span>Nhà xuất bản</span>
+                    <strong>NXB Đà Nẵng</strong>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-book-open"></i></div>
+                <div class="detail-content">
+                    <span>Hình thức bìa</span>
+                    <strong>Bìa mềm</strong>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-file-lines"></i></div>
+                <div class="detail-content">
+                    <span>Số trang</span>
+                    <strong>288</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chapters container">
+        <h2 class="section-title">Nội Dung Sách</h2>
+        <div class="chapter-grid" id="chapterList">
+            <!-- Render via JS -->
+        </div>
+    </section>
+
+    <section id="order" class="order-section">
+        <div class="container">
+            <h2 class="section-title">Đặt Mua Sách</h2>
+
+            <div class="order-container">
+                <div class="rating-section">
+                    <h3>Đánh giá sách</h3>
+                    <div class="stars" id="starRating">
+                        <i class="fa-solid fa-star star" data-value="1"></i>
+                        <i class="fa-solid fa-star star" data-value="2"></i>
+                        <i class="fa-solid fa-star star" data-value="3"></i>
+                        <i class="fa-solid fa-star star" data-value="4"></i>
+                        <i class="fa-solid fa-star star" data-value="5"></i>
+                    </div>
+                    <div class="rating-text" id="ratingText">Vui lòng chọn đánh giá của bạn</div>
+                </div>
+
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="name">Họ và Tên *</label>
+                        <input type="text" id="name" class="form-control" placeholder="Nhập họ tên của bạn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Số Điện Thoại *</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Nhập số điện thoại" required
+                            pattern="[0-9]{10,11}">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control"
+                            placeholder="Nhập địa chỉ email (không bắt buộc)">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Địa Chỉ Giao Hàng *</label>
+                        <input type="text" id="address" class="form-control"
+                            placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="note">Ghi Chú</label>
+                        <textarea id="note" class="form-control"
+                            placeholder="Ví dụ: Giao hàng vào giờ hành chính..."></textarea>
+                    </div>
+                    <button type="submit" class="cta-button submit-btn">Xác Nhận Đặt Hàng</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Văn Kỳ Trà</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> 613 ÂU CƠ, TÂN PHÚ, HCM</p>
+                    <p><i class="fa-solid fa-phone"></i> 090xxxxxxx</p>
+                    <p><i class="fa-solid fa-clock"></i> Giờ mở cửa: 08:00 - 21:00 (T2-CN)</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Kết Nối Với Chúng Tôi</h3>
+                    <p>Theo dõi để nhận thông tin về các bài thuốc mới nhất.</p>
+                    <div class="social-links">
+                        <a href="javascript:void(0)" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="javascript:void(0)" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Văn Kỳ Trà. Bản quyền thuộc về tác giả.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data chapter list
+        const chapters = [
+            "Những bài thuốc giải biểu",
+            "Những bài thuốc thanh nhiệt",
+            "Những bài thuốc khu hàn",
+            "Những bài thuốc tả hạ",
+            "Những bài thuốc hòa giải",
+            "Những bài thuốc song giải biểu ly",
+            "Những bài thuốc trừ thấp",
+            "Những bài thuốc trị phong",
+            "Những bài thuốc nhuận táo",
+            "Những bài thuốc tiêu đàm",
+            "Những bài thuốc tiêu đạo",
+            "Những bài thuốc lý khí",
+            "Những bài thuốc lý huyết",
+            "Những bài thuốc bổ",
+            "Những bài thuốc cố sáp",
+            "Những bài thuốc an thần",
+            "Những bài thuốc khai khiếu"
+        ];
+
+        // Render chapters
+        const chapterList = document.getElementById('chapterList');
+        chapters.forEach((chap, index) => {
+            const card = document.createElement('div');
+            card.className = 'chapter-card';
+            card.innerHTML = `
+                <div class="chapter-num">Chương ${index + 1}</div>
+                <div class="chapter-name">${chap}</div>
+            `;
+            chapterList.appendChild(card);
+        });
+
+        // Form submit
+        document.getElementById('orderForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                note: document.getElementById('note').value
+            };
+
+            console.log("Dữ liệu đơn hàng:", formData);
+            alert("Đơn hàng của bạn đã gửi thành công!\nChúng tôi sẽ liên hệ lại sớm nhất.");
+            this.reset(); // reset form
+        });
+
+        // Rating
+        const stars = document.querySelectorAll('.star');
+        const ratingText = document.getElementById('ratingText');
+        let currentRating = 0;
+
+        const ratingMessages = [
+            "Vui lòng chọn đánh giá của bạn",
+            "Rất tệ",
+            "Tệ",
+            "Bình thường",
+            "Tốt",
+            "Tuyệt vời"
+        ];
+
+        function updateStars(value) {
+            stars.forEach(s => {
+                if (parseInt(s.getAttribute('data-value')) <= value) {
+                    s.classList.add('hovered');
+                } else {
+                    s.classList.remove('hovered');
+                }
+            });
+        }
+
+        stars.forEach(star => {
+            star.addEventListener('click', function () {
+                currentRating = parseInt(this.getAttribute('data-value'));
+                ratingText.textContent = ratingMessages[currentRating] + ` (${currentRating}/5 sao)`;
+                ratingText.style.color = "var(--brick-red)";
+
+                // Set active class persistently
+                stars.forEach(s => {
+                    if (parseInt(s.getAttribute('data-value')) <= currentRating) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+
+            star.addEventListener('mouseover', function () {
+                updateStars(parseInt(this.getAttribute('data-value')));
+            });
+        });
+
+        document.getElementById('starRating').addEventListener('mouseout', function () {
+            updateStars(0); // clear hover effects
+        });
+    </script>
+</body>
+
+</html>
